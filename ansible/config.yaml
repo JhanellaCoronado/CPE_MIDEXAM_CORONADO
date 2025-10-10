@@ -1,0 +1,31 @@
+# Java version for Elastic Stack
+java_version: openjdk-11-jdk
+
+# Elasticsearch variables
+es_version: "8.x"
+
+# Nagios variables
+nagios_version: "4.4.8"
+apache_packages:
+  - apache2
+  - php
+  - libapache2-mod-php
+  - build-essential
+  - libgd-dev
+  - unzip
+  - wget
+
+# Grafana variables
+grafana_repo: "deb https://packages.grafana.com/oss/deb stable main"
+grafana_key: "https://packages.grafana.com/gpg.key"
+
+# Prometheus variables
+prometheus_version: "2.42.0"
+prometheus_user: prometheus
+prometheus_dirs:
+  - /etc/prometheus
+  - /var/lib/prometheus
+
+# InfluxDB variables
+influx_repo: "deb https://repos.influxdata.com/ubuntu focal stable"
+influx_key: "https://repos.influxdata.com/influxdb.key"

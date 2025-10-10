@@ -1,0 +1,24 @@
+---
+- hosts: elasticsearch
+  become: yes
+  tasks:
+    - name: Set up Elasticsearch
+      apt:
+        name: elasticsearch
+        state: present
+
+- hosts: kibana
+  become: yes
+  tasks:
+    - name: Deploy Kibana
+      apt:
+        name: kibana
+        state: present
+
+- hosts: logstash
+  become: yes
+  tasks:
+    - name: Configure Logstash
+      apt:
+        name: logstash
+        state: present

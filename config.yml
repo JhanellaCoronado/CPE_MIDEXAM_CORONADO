@@ -1,0 +1,17 @@
+# Frequently used system utilities and development tools
+common_utilities:
+  - curl
+  - wget
+  - git
+
+# ELK stack version configuration (all components synchronized)
+elk_stack_versions:
+  elasticsearch: "S8.15.0"
+  kibana: "8.15.0"
+  logstash: "8.15.0"
+
+# Web application stack components
+web_application_stack:
+  - apache2
+  - php
+  - mariadb-server

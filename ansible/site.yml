@@ -1,0 +1,126 @@
+---
+- name: Install and configure Elasticsearch
+  hosts: elasticsearch
+  become: yes
+  tasks:
+    - name: Add Elasticsearch repo
+      copy:
+        dest: /etc/yum.repos.d/elasticsearch.repo
+        content: |
+          [elasticsearch]
+          name=Elasticsearch repository
+          baseurl=https://artifacts.elastic.co/packages/8.x/yum
+          gpgcheck=1
+          gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
+          enabled=1
+          autorefresh=1
+
+    - name: Install Elasticsearch
+      yum:
+        name: elasticsearch
+        state: present
+
+- name: Install and configure Kibana
+  hosts: kibana
+  become: yes
+  tasks:
+    - name: Add Kibana repo
+      copy:
+        dest: /etc/yum.repos.d/kibana.repo
+        content: |
+          [kibana]
+          name=Kibana repository
+          baseurl=https://artifacts.elastic.co/packages/8.x/yum
+          gpgcheck=1
+          gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
+          enabled=1
+          autorefresh=1
+
+    - name: Install Kibana
+      yum:
+        name: kibana
+        state: present
+
+- name: Install and configure Logstash
+  hosts: logstash
+  become: yes
+  tasks:
+    - name: Add Logstash repo
+      copy:
+        dest: /etc/yum.repos.d/logstash.repo
+        content: |
+          [logstash]
+          name=Logstash repository
+          baseurl=https://artifacts.elastic.co/packages/8.x/yum
+          gpgcheck=1
+          gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
+          enabled=1
+          autorefresh=1
+
+    - name: Install Logstash
+      yum:
+        name: logstash
+        state: present
+
+- name: Install Nagios
+  hosts: nagios
+  become: yes
+  tasks:
+    - name: Enable EPEL repository
+      yum:
+        name: epel-release
+        state: present
+
+    - name: Install Nagios
+      yum:
+        name: nagios
+        state: present
+
+- name: Install InfluxDB
+  hosts: influxdb
+  become: yes
+  tasks:
+    - name: Add InfluxDB repo
+      copy:
+        dest: /etc/yum.repos.d/influxdb.repo
+        content: |
+          [influxdb]
+          name=InfluxDB Repository
+          baseurl=https://repos.influxdata.com/rhel/8/x86_64/stable/
+          enabled=1
+          gpgcheck=0
+
+    - name: Install InfluxDB
+      yum:
+        name: influxdb
+        state: present
+
+- name: Install Grafana
+  hosts: grafana
+  become: yes
+  tasks:
+    - name: Add Grafana repo
+      copy:
+        dest: /etc/yum.repos.d/grafana.repo
+        content: |
+          [grafana]
+          name=Grafana Repository
+          baseurl=https://packages.grafana.com/oss/rpm
+          gpgcheck=1
+          repo_gpgcheck=1
+          enabled=1
+          gpgkey=https://packages.grafana.com/gpg.key
+
+    - name: Install Grafana
+      yum:
+        name: grafana
+        state: present
+
+- name: Install Prometheus
+  hosts: prometheus
+  become: yes
+  tasks:
+    - name: Install Prometheus
+      yum:
+        name: prometheus
+        state: present
